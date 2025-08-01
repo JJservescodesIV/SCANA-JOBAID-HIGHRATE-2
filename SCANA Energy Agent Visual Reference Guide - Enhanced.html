@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCANA Energy Agent Visual Reference Guide - Enhanced</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-tab {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .panel {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        /* Fly-out Panel Styles */
+        .flyout-trigger {
+            position: relative;
+            cursor: pointer;
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .flyout-trigger:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: scale(1.02);
+        }
+
+        .flyout-panel {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flyout-panel.active {
+            display: block;
+        }
+
+        /* Expandable Sections */
+        .expandable {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .expandable-header {
+            background: #f8f9fa;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .expandable-header:hover {
+            background: #e9ecef;
+        }
+
+        .expandable-content {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .expandable-content.active {
+            padding: 15px;
+            max-height: 1000px;
+        }
+
+        .expand-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Tooltip Styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 1px dotted #667eea;
+        }
+
+        .tooltip-content {
+            visibility: hidden;
+            width: 300px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1001;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -150px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .tooltip:hover .tooltip-content {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        /* Enhanced Panel 1 - Price Breakdown */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .price-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .price-item:hover {
+            transform: scale(1.05);
+        }
+
+        .price-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .price-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .price-percentage {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .price-details {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 100;
+        }
+
+        .explanation-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .explanation-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        /* Enhanced Panel 2 - Rate Comparison */
+        .rate-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .rate-plan {
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8edff 100%);
+            position: relative;
+        }
+
+        .rate-plan h3 {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .rate-chart {
+            height: 40px;
+            background: #667eea;
+            border-radius: 5px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .variable-chart {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 25%, #667eea 50%, #764ba2 75%, #667eea 100%);
+        }
+
+        .pros-cons {
+            margin: 15px 0;
+        }
+
+        .pros-cons h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pros-cons ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .pros-cons li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .pros-cons li:before {
+            content: "•";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        /* Enhanced Panel 3 - Flowchart */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .flow-item {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px 25px;
+            text-align: center;
+            position: relative;
+            max-width: 500px;
+        }
+
+        .flow-branches {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .flow-branch {
+            background: #e8f4f8;
+            border: 2px solid #17a2b8;
+            border-radius: 10px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .flow-branch:hover {
+            transform: scale(1.05);
+        }
+
+        .flow-solutions {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Enhanced Panel 4 - Market Factors */
+        .market-factors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .factor-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .factor-card:hover {
+            transform: scale(1.05);
+        }
+
+        .factor-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .factor-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .factor-details {
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        /* Enhanced Panel 5 - Scripts */
+        .script-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .script-section {
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .script-section h3 {
+            color: #2d5a2d;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .script-section ul {
+            list-style: none;
+        }
+
+        .script-section li {
+            background: rgba(255,255,255,0.7);
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .script-section li:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateX(5px);
+        }
+
+        /* Enhanced Panel 6 - Energy Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #ffd3a5 0%, #fd9853 100%);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .tips-section h3 {
+            color: #8b4513;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .tip-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #fd9853;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tip-item:hover {
+            background: rgba(255,255,255,0.95);
+            transform: translateX(5px);
+        }
+
+        .tip-action {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .tip-savings {
+            color: #28a745;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        /* Quick Access Sidebar */
+        .quick-access {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 15px;
+            z-index: 1500;
+        }
+
+        .quick-access h4 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .quick-link {
+            display: block;
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.8em;
+            transition: all 0.3s ease;
+        }
+
+        .quick-link:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 1200px) {
+            .quick-access {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .rate-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-branches {
+                flex-direction: column;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .nav-tab {
+                font-size: 0.9em;
+                padding: 10px 15px;
+            }
+
+            .flyout-panel {
+                position: relative;
+                top: 0;
+                margin-top: 10px;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        @media print {
+            body { background: white; }
+            .nav-tabs, .print-btn, .quick-access { display: none; }
+            .panel { display: block !important; page-break-after: always; }
+            .header { color: black; }
+            .flyout-panel { position: relative; display: block !important; }
+            .expandable-content { max-height: none !important; padding: 15px !important; }
+        }
+
+        /* Animation for interactive elements */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SCANA Energy Agent Visual Reference Guide</h1>
+            <p>Natural Gas Pricing & Customer Communication Tool - Enhanced Edition</p>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showPanel(1)">💰 Price Breakdown</div>
+            <div class="nav-tab" onclick="showPanel(2)">📊 Rate Plans</div>
+            <div class="nav-tab" onclick="showPanel(3)">🗣️ Customer Flow</div>
+            <div class="nav-tab" onclick="showPanel(4)">🌍 Market Factors</div>
+            <div class="nav-tab" onclick="showPanel(5)">📋 Quick Scripts</div>
+            <div class="nav-tab" onclick="showPanel(6)">💡 Energy Tips</div>
+        </div>
+
+        <!-- Panel 1: Enhanced Price Breakdown -->
+        <div class="panel active" id="panel1">
+            <h2>Natural Gas Rate Components - Detailed Analysis</h2>
+            <div class="price-grid">
+                <div class="price-item" onclick="toggleDetails(this)">
+                    <div class="price-emoji">📰</div>
+                    <div class="price-title">HENRY HUB PRICE<br>(News Price)</div>
+                    <div class="price-percentage">35%</div>
+                    <div class="price-details">
+                        <h4>What This Means:</h4>
+                        <p>• Henry Hub is the benchmark for North American natural gas prices</p>
+                        <p>• Located in Louisiana - major pipeline intersection</p>
+                        <p>• Price changes daily based on supply/demand</p>
+                        <p>• What customers see in news is wholesale only</p>
+                        <br>
+                        <h4>Customer Script:</h4>
+                        <p class="highlight">"The news price is like wholesale gas at the refinery. Your bill includes all the services to get it safely to your home."</p>
+                    </div>
+                </div>
+                
+                <div class="price-item" onclick="toggleDetails(this)">
+                    <div class="price-emoji">🚛</div>
+                    <div class="price-title">TRANSPORTATION<br>Pipeline Costs</div>
+                    <div class="price-percentage">25%</div>
+                    <div class="price-details">
+                        <h4>Infrastructure Costs:</h4>
+                        <p>• Interstate pipeline systems</p>
+                        <p>• Local distribution networks</p>
+                        <p>• Pressure regulation stations</p>
+                        <p>• Safety monitoring systems</p>
+                        <br>
+                        <h4>Customer Script:</h4>
+                        <p class="highlight">"Like paying for roads and bridges, these fees maintain the pipeline network that delivers gas to your neighborhood."</p>
+                    </div>
+                </div>
+
+                <div class="price-item" onclick="toggleDetails(this)">
+                    <div class="price-emoji">💾</div>
+                    <div class="price-title">STORAGE<br>Fees</div>
+                    <div class="price-percentage">15%</div>
+                    <div class="price-details">
+                        <h4>Why Storage Matters:</h4>
+                        <p>• Underground storage facilities</p>
+                        <p>• Seasonal demand balancing</p>
+                        <p>• Emergency supply reserves</p>
+                        <p>• Price volatility protection</p>
+                        <br>
+                        <h4>Customer Script:</h4>
+                        <p class="highlight">"Storage keeps gas available during peak winter demand, preventing extreme price spikes."</p>
+                    </div>
+                </div>
+
+                <div class="price-item" onclick="toggleDetails(this)">
+                    <div class="price-emoji">🏛️</div>
+                    <div class="price-title">STATE FEES<br>Regulatory Costs</div>
+                    <div class="price-percentage">10%</div>
+                    <div class="price-details">
+                        <h4>Regulatory Components:</h4>
+                        <p>• Georgia Public Service Commission oversight</p>
+                        <p>• Safety inspections and compliance</p>
+                        <p>• Environmental monitoring</p>
+                        <p>• Consumer protection programs</p>
+                        <br>
+                        <h4>Customer Script:</h4>
+                        <p class="highlight">"These fees fund the state agencies that ensure safe, reliable service and protect consumer interests."</p>
+                    </div>
+                </div>
+
+                <div class="price-item" onclick="toggleDetails(this)">
+                    <div class="price-emoji">⚙️</div>
+                    <div class="price-title">OPERATIONS<br>Company Costs</div>
+                    <div class="price-percentage">10%</div>
+                    <div class="price-details">
+                        <h4>Operational Elements:</h4>
+                        <p>• Customer service operations</p>
+                        <p>• Billing and metering systems</p>
+                        <p>• Emergency response teams</p>
+                        <p>• Technology infrastructure</p>
+                        <br>
+                        <h4>Customer Script:</h4>
+                        <p class="highlight">"These costs cover 24/7 customer service, accurate billing, and emergency response capabilities."</p>
+                    </div>
+                </div>
+
+                <div class="price-item" onclick="toggleDetails(this)">
+                    <div class="price-emoji">📊</div>
+                    <div class="price-title">MARGIN<br>Profit</div>
+                    <div class="price-percentage">5%</div>
+                    <div class="price-details">
+                        <h4>Business Sustainability:</h4>
+                        <p>• Competitive industry margins</p>
+                        <p>• Investment in service improvements</p>
+                        <p>• Financial stability for customers</p>
+                        <p>• Lower than most utility sectors</p>
+                        <br>
+                        <h4>Customer Script:</h4>
+                        <p class="highlight">"Our 5% margin is industry-competitive and ensures we can continue providing reliable service."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h3>💡 Why Your Bill ≠ News Price</h3>
+                <p><strong>"News shows WHOLESALE only. Your rate includes DELIVERY + SAFETY + RELIABILITY services"</strong></p>
+                
+                <div class="expandable">
+                    <div class="expandable-header" onclick="toggleExpandable(this)">
+                        <span><strong>📚 Detailed Customer Explanations</strong></span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>🎯 For Price-Sensitive Customers</strong>
+                            <div class="flyout-panel">
+                                <h4>Empathetic Approach:</h4>
+                                <p>"I completely understand your concern about the difference between news prices and your bill. Let me break this down clearly..."</p>
+                                <ul>
+                                    <li>Compare to buying gas at wholesale vs. retail</li>
+                                    <li>Emphasize reliability and safety benefits</li>
+                                    <li>Offer fixed-rate options for budget predictability</li>
+                                    <li>Highlight energy efficiency programs</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>🏢 For Business Customers</strong>
+                            <div class="flyout-panel">
+                                <h4>Business-Focused Explanation:</h4>
+                                <p>"Just like your business has costs beyond raw materials - labor, facilities, insurance - gas delivery involves multiple components..."</p>
+                                <ul>
+                                    <li>Relate to their business cost structure</li>
+                                    <li>Emphasize service reliability for operations</li>
+                                    <li>Discuss volume discount opportunities</li>
+                                    <li>Highlight budget billing benefits</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>👥 For First-Time Customers</strong>
+                            <div class="flyout-panel">
+                                <h4>Educational Approach:</h4>
+                                <p>"Welcome to natural gas service! Let me help you understand how pricing works in this industry..."</p>
+                                <ul>
+                                    <li>Start with basic commodity concept</li>
+                                    <li>Use simple analogies (electricity, water, etc.)</li>
+                                    <li>Explain benefits over other energy sources</li>
+                                    <li>Introduce rate plan options</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Enhanced Rate Plans -->
+        <div class="panel" id="panel2">
+            <h2>Fixed vs Variable Rate Plans - Comprehensive Guide</h2>
+            <div class="rate-comparison">
+                <div class="rate-plan">
+                    <h3>🔒 FIXED RATE PLAN</h3>
+                    <div class="rate-chart"></div>
+                    <p style="text-align: center; margin: 10px 0;"><strong>Steady $1.20/therm</strong></p>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>✅ ADVANTAGES</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Predictable bills:</strong> Same rate for entire contract term</li>
+                                <li><strong>Budget protection:</strong> No surprise price increases</li>
+                                <li><strong>Peace of mind:</strong> Weather doesn't affect your rate</li>
+                                <li><strong>Planning advantage:</strong> Know exact costs for budgeting</li>
+                                <li><strong>Market protection:</strong> Locked in during volatile periods</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>⚠️ CONSIDERATIONS</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Market opportunity cost:</strong> May miss out on lower market prices</li>
+                                <li><strong>Contract commitment:</strong> Early termination fees may apply</li>
+                                <li><strong>Rate level risk:</strong> Could lock in at higher rates</li>
+                                <li><strong>Flexibility limitation:</strong> Less ability to change quickly</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>👥 IDEAL CUSTOMERS</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Budget-conscious families:</strong> Need predictable expenses</li>
+                                <li><strong>Fixed-income customers:</strong> Seniors, retirees</li>
+                                <li><strong>Small businesses:</strong> Tight operating margins</li>
+                                <li><strong>Risk-averse customers:</strong> Prefer certainty over savings potential</li>
+                                <li><strong>High-usage customers:</strong> More exposure to price volatility</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rate-plan">
+                    <h3>📈 VARIABLE RATE PLAN</h3>
+                    <div class="rate-chart variable-chart"></div>
+                    <p style="text-align: center; margin: 10px 0;"><strong>$0.90-$1.50/therm</strong></p>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>✅ ADVANTAGES</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Potential savings:</strong> Benefit from market price drops</li>
+                                <li><strong>Market flexibility:</strong> Rate adjusts with market conditions</li>
+                                <li><strong>No commitment:</strong> Can switch plans anytime</li>
+                                <li><strong>Seasonal advantages:</strong> Lower rates during mild weather</li>
+                                <li><strong>Market timing:</strong> Enter during low-price periods</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="expandable-content">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>⚠️ CONSIDERATIONS</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Unpredictable bills:</strong> Monthly costs can vary significantly</li>
+                                <li><strong>Price spike risk:</strong> Cold winters or supply issues increase costs</li>
+                                <li><strong>Budget challenges:</strong> Difficult to plan monthly expenses</li>
+                                <li><strong>Market timing risk:</strong> Could enter during price increases</li>
+                                <li><strong>Stress factor:</strong> Rate watching can cause anxiety</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>👥 IDEAL CUSTOMERS</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Risk-tolerant customers:</strong> Comfortable with rate fluctuations</li>
+                                <li><strong>Market watchers:</strong> Follow energy market trends</li>
+                                <li><strong>Low-usage customers:</strong> Less total exposure to rate changes</li>
+                                <li><strong>Flexible budgets:</strong> Can handle monthly variations</li>
+                                <li><strong>Seasonal customers:</strong> Lower usage in summer months</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h3>🎯 Rate Plan Selection Guide</h3>
+                <div class="expandable">
+                    <div class="expandable-header" onclick="toggleExpandable(this)">
+                        <span><strong>🔍 Customer Assessment Questions</strong></span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>💰 Budget Situation Assessment</strong>
+                            <div class="flyout-panel">
+                                <h4>Key Questions to Ask:</h4>
+                                <ul>
+                                    <li>"Do you prefer predictable monthly bills?"</li>
+                                    <li>"How important is budget certainty for your household?"</li>
+                                    <li>"Would a $50 monthly variation concern you?"</li>
+                                    <li>"Are you planning any major purchases this year?"</li>
+                                </ul>
+                                <h4>Follow-up Actions:</h4>
+                                <ul>
+                                    <li>If budget certainty is crucial → Recommend Fixed</li>
+                                    <li>If comfortable with variation → Explain Variable benefits</li>
+                                    <li>If unsure → Start with Variable (no commitment)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>📊 Usage Pattern Analysis</strong>
+                            <div class="flyout-panel">
+                                <h4>Usage Considerations:</h4>
+                                <ul>
+                                    <li><strong>High usage (>100 therms/month):</strong> Fixed rate provides more protection</li>
+                                    <li><strong>Medium usage (50-100 therms):</strong> Either plan viable, depends on risk tolerance</li>
+                                    <li><strong>Low usage (<50 therms):</strong> Variable may offer more savings opportunity</li>
+                                    <li><strong>Seasonal patterns:</strong> Consider winter heating vs. summer minimal use</li>
+                                </ul>
+                                <h4>Seasonal Guidance:</h4>
+                                <ul>
+                                    <li><strong>Spring/Summer enrollment:</strong> Good time for fixed rates (typically lower)</li>
+                                    <li><strong>Fall enrollment:</strong> Variable might avoid high winter fixed rates</li>
+                                    <li><strong>Winter enrollment:</strong> Consider current market conditions</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>🎲 Risk Tolerance Evaluation</strong>
+                            <div class="flyout-panel">
+                                <h4>Risk Assessment Indicators:</h4>
+                                <ul>
+                                    <li><strong>High Risk Tolerance:</strong> Comfortable with market volatility, has emergency funds</li>
+                                    <li><strong>Medium Risk Tolerance:</strong> Some comfort with variation, good financial stability</li>
+                                    <li><strong>Low Risk Tolerance:</strong> Prefers certainty, tight budget management</li>
+                                </ul>
+                                <h4>Recommendation Matrix:</h4>
+                                <ul>
+                                    <li><strong>High usage + Low risk tolerance:</strong> Strongly recommend Fixed</li>
+                                    <li><strong>Low usage + High risk tolerance:</strong> Consider Variable</li>
+                                    <li><strong>Medium usage + Medium risk:</strong> Explain both thoroughly</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: Enhanced Customer Flow -->
+        <div class="panel" id="panel3">
+            <h2>Customer Concern Resolution - Advanced Flowchart</h2>
+            <div class="flowchart">
+                <div class="flow-item">
+                    <strong>🗣️ CUSTOMER SAYS: "Why is my bill so high?"</strong>
+                </div>
+                
+                <div class="flow-item">
+                    <strong>❓ DIAGNOSTIC QUESTIONS: Identify the specific concern</strong>
+                </div>
+                
+                <div class="flow-branches">
+                    <div class="flow-branch" onclick="showModal('rateIncrease')">
+                        <strong>"Rate increased"</strong>
+                        <br><br>
+                        🌍 Market factors explanation
+                        <br><em>Click for detailed response</em>
+                    </div>
+                    <div class="flow-branch" onclick="showModal('highUsage')">
+                        <strong>"Usage is high"</strong>
+                        <br><br>
+                        📊 Usage analysis & conservation
+                        <br><em>Click for detailed response</em>
+                    </div>
+                    <div class="flow-branch" onclick="showModal('pricingConfusion')">
+                        <strong>"Confused about pricing"</strong>
+                        <br><br>
+                        📚 Educational approach
+                        <br><em>Click for detailed response</em>
+                    </div>
+                </div>
+
+                <div class="expandable">
+                    <div class="expandable-header" onclick="toggleExpandable(this)">
+                        <span><strong>🔄 Additional Customer Scenarios</strong></span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="flow-branches">
+                            <div class="flow-branch" onclick="showModal('compareOthers')">
+                                <strong>"Other companies charge less"</strong>
+                                <br><br>
+                                💎 Value differentiation
+                            </div>
+                            <div class="flow-branch" onclick="showModal('budgetConcerns')">
+                                <strong>"Can't afford current bills"</strong>
+                                <br><br>
+                                🆘 Financial assistance options
+                            </div>
+                            <div class="flow-branch" onclick="showModal('serviceIssues')">
+                                <strong>"Service quality concerns"</strong>
+                                <br><br>
+                                🔧 Service improvement discussion
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-solutions">
+                    <strong>💡 COMPREHENSIVE SOLUTION MENU:</strong>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Rate & Billing Solutions</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Fixed rate plan:</strong> Budget protection with predictable rates</li>
+                                <li><strong>Budget billing:</strong> Spread annual costs over 12 equal payments</li>
+                                <li><strong>Variable rate:</strong> Potential savings during low market periods</li>
+                                <li><strong>Auto-pay discount:</strong> $5/month savings with automatic payments</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Energy Efficiency Programs</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Home energy audit:</strong> Professional assessment of efficiency opportunities</li>
+                                <li><strong>Appliance rebates:</strong> Incentives for high-efficiency gas appliances</li>
+                                <li><strong>Weatherization assistance:</strong> Help with insulation and sealing</li>
+                                <li><strong>Smart thermostat programs:</strong> Technology to optimize heating costs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Financial Assistance Options</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Payment plans:</strong> Extended payment arrangements for past due amounts</li>
+                                <li><strong>Low-income assistance:</strong> State and federal energy assistance programs</li>
+                                <li><strong>Senior discounts:</strong> Special rates for qualifying senior customers</li>
+                                <li><strong>Hardship programs:</strong> Temporary relief during financial difficulties</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 4: Enhanced Market Factors -->
+        <div class="panel" id="panel4">
+            <h2>Natural Gas Market Forces - Comprehensive Analysis</h2>
+            <div class="market-factors">
+                <div class="factor-card" onclick="showModal('weatherFactors')">
+                    <div class="factor-icon">🌡️</div>
+                    <div class="factor-title">WEATHER PATTERNS</div>
+                    <div class="factor-details">
+                        ▲ Cold → Higher demand<br>
+                        ▼ Warm → Lower demand<br>
+                        <em>Click for detailed impact analysis</em>
+                    </div>
+                </div>
+                
+                <div class="factor-card" onclick="showModal('globalEvents')">
+                    <div class="factor-icon">🌍</div>
+                    <div class="factor-title">GLOBAL EVENTS</div>
+                    <div class="factor-details">
+                        ▲ Geopolitical tensions → Price increases<br>
+                        ▼ Stable relations → Price stability<br>
+                        <em>Click for current event impacts</em>
+                    </div>
+                </div>
+                
+                <div class="factor-card" onclick="showModal('storageLevels')">
+                    <div class="factor-icon">📦</div>
+                    <div class="factor-title">STORAGE LEVELS</div>
+                    <div class="factor-details">
+                        ▲ Full storage → Lower prices<br>
+                        ▼ Low storage → Higher prices<br>
+                        <em>Click for seasonal patterns</em>
+                    </div>
+                </div>
+                
+                <div class="factor-card" onclick="showModal('lngExports')">
+                    <div class="factor-icon">🚢</div>
+                    <div class="factor-title">LNG EXPORTS</div>
+                    <div class="factor-details">
+                        ▲ More exports → Higher US prices<br>
+                        ▼ Less exports → Lower US prices<br>
+                        <em>Click for export terminal impact</em>
+                    </div>
+                </div>
+                
+                <div class="factor-card" onclick="showModal('electricityDemand')">
+                    <div class="factor-icon">⚡</div>
+                    <div class="factor-title">ELECTRICITY DEMAND</div>
+                    <div class="factor-details">
+                        ▲ Hot summer → Gas for power plants<br>
+                        ▼ Mild weather → Reduced demand<br>
+                        <em>Click for seasonal correlation</em>
+                    </div>
+                </div>
+                
+                <div class="factor-card" onclick="showModal('productionLevels')">
+                    <div class="factor-icon">🔧</div>
+                    <div class="factor-title">PRODUCTION LEVELS</div>
+                    <div class="factor-details">
+                        ▲ More drilling → Lower prices<br>
+                        ▼ Less drilling → Higher prices<br>
+                        <em>Click for rig count correlation</em>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="explanation-box">
+                <h3>💬 Customer Communication Strategies</h3>
+                <div class="expandable">
+                    <div class="expandable-header" onclick="toggleExpandable(this)">
+                        <span><strong>🎯 Simplifying Complex Market Concepts</strong></span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>🚗 Gasoline Analogy</strong>
+                            <div class="flyout-panel">
+                                <h4>Perfect Customer Explanation:</h4>
+                                <p class="highlight">"Think of natural gas pricing like gasoline for your car. When there's high demand (winter heating) or supply issues (pipeline problems), prices go up - just like gas stations during hurricanes or summer driving season."</p>
+                                <h4>Key Points to Emphasize:</h4>
+                                <ul>
+                                    <li>Both are commodities with fluctuating prices</li>
+                                    <li>Supply and demand drive both markets</li>
+                                    <li>External events affect both (weather, geopolitics)</li>
+                                    <li>Neither company controls the base commodity price</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>🏪 Grocery Store Analogy</strong>
+                            <div class="flyout-panel">
+                                <h4>For Customers Who Don't Drive:</h4>
+                                <p class="highlight">"Natural gas pricing works like grocery prices. When there's bad weather affecting crops (like cold affecting gas production) or high demand (holidays for food, winter for gas), prices increase."</p>
+                                <h4>Extended Comparison:</h4>
+                                <ul>
+                                    <li>Seasonal price variations (strawberries in winter vs. summer)</li>
+                                    <li>Supply chain disruptions affect both</li>
+                                    <li>Global events impact commodity prices</li>
+                                    <li>Retailers have limited control over wholesale costs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>📈 Investment Portfolio Analogy</strong>
+                            <div class="flyout-panel">
+                                <h4>For Business or Investment-Savvy Customers:</h4>
+                                <p class="highlight">"Natural gas is a commodity that trades like stocks or bonds. Market sentiment, economic indicators, and global events all influence pricing, creating volatility that affects end-user rates."</p>
+                                <h4>Financial Market Parallels:</h4>
+                                <ul>
+                                    <li>Daily price discovery through trading</li>
+                                    <li>Forward contracts and hedging strategies</li>
+                                    <li>Economic indicators driving sentiment</li>
+                                    <li>Risk management through diverse supply sources</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 5: Enhanced Scripts -->
+        <div class="panel" id="panel5">
+            <h2>Advanced Customer Communication Scripts</h2>
+            <div class="script-sections">
+                <div class="script-section">
+                    <h3>🤝 EMPATHY & RAPPORT BUILDERS</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Initial Response Scripts</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>For Frustrated Customers</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"I completely understand your frustration with the bill increase - nobody likes surprises when it comes to household expenses."</li>
+                                        <li>"You're absolutely right to question changes in your energy costs - that's exactly what I'd do too."</li>
+                                        <li>"I can hear the concern in your voice, and I want to make sure we address this thoroughly."</li>
+                                        <li>"Many customers are experiencing the same surprise - you're definitely not alone in this."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>For Confused Customers</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"Energy pricing can definitely be confusing - let me break this down in simple terms."</li>
+                                        <li>"That's a great question that many customers ask - I'm glad you called for clarification."</li>
+                                        <li>"I appreciate you taking the time to understand your bill better - that shows great financial awareness."</li>
+                                        <li>"Don't worry about not understanding this initially - it's more complex than most people realize."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>For Budget-Conscious Customers</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"I completely respect your need to manage household expenses carefully - that's smart budgeting."</li>
+                                        <li>"You're being very responsible by looking into your energy costs - let's find some solutions."</li>
+                                        <li>"I know every dollar matters in today's economy - let's see how we can help."</li>
+                                        <li>"Your focus on controlling costs is exactly why we offer multiple rate and payment options."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="script-section">
+                    <h3>🔍 EXPLANATION BRIDGES</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Transition Phrases</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Educational Transitions</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"Let me break this down in simple terms that make sense..."</li>
+                                        <li>"The key thing to understand is how natural gas pricing actually works..."</li>
+                                        <li>"Think of it this way - imagine natural gas pricing like..."</li>
+                                        <li>"Here's what's happening behind the scenes with energy markets..."</li>
+                                        <li>"Let me walk you through the different components of your bill..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Problem-Solving Transitions</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"Now that we understand the situation, here's what we can do..."</li>
+                                        <li>"Based on what you've told me, I have several options to help..."</li>
+                                        <li>"Let's focus on solutions that work for your specific situation..."</li>
+                                        <li>"I want to make sure we find the right approach for your needs..."</li>
+                                        <li>"Given your priorities, here's what I'd recommend..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Reassurance Transitions</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"I want to assure you that this is completely normal market behavior..."</li>
+                                        <li>"The good news is we have several ways to help manage these costs..."</li>
+                                        <li>"What's important to understand is that we're committed to helping you..."</li>
+                                        <li>"I can definitely put your mind at ease about this situation..."</li>
+                                        <li>"Let me share some information that should help clarify things..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="script-section">
+                    <h3>💡 SOLUTION PRESENTATIONS</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Consultative Approach</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Rate Plan Recommendations</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"Based on your usage pattern and budget priorities, here's what I'd suggest..."</li>
+                                        <li>"Given what you've told me about preferring predictable bills, our fixed rate plan would be perfect..."</li>
+                                        <li>"Since you're comfortable with some variation for potential savings, let me explain our variable option..."</li>
+                                        <li>"For your situation, I actually see two good options - let me outline both..."</li>
+                                        <li>"What I can do for you right now is set up a plan that addresses your main concern..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Efficiency Program Offers</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"Beyond rate plans, we have some excellent programs to help reduce your actual usage..."</li>
+                                        <li>"I'd love to tell you about our energy efficiency rebates that could save you money long-term..."</li>
+                                        <li>"We offer a free home energy audit that identifies specific ways to lower your bills..."</li>
+                                        <li>"There are some simple changes you can make that typically save customers 10-15%..."</li>
+                                        <li>"Let me connect you with our efficiency specialists who can provide personalized recommendations..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Financial Assistance Options</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"If budget is a concern, we have several assistance programs that might help..."</li>
+                                        <li>"Let me check what financial assistance options you might qualify for..."</li>
+                                        <li>"We work with state and federal programs to help customers manage energy costs..."</li>
+                                        <li>"Our budget billing option spreads your annual costs evenly across 12 months..."</li>
+                                        <li>"I can set up a payment plan that works with your monthly budget..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="script-section">
+                    <h3>✅ VALUE REINFORCEMENT</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>SCANA Energy Differentiators</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Service Excellence</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"What makes SCANA Energy different is our 20+ year commitment to Georgia customers..."</li>
+                                        <li>"We've been serving families like yours since 2002, building trust through reliable service..."</li>
+                                        <li>"Our local customer service team understands Georgia's unique energy needs..."</li>
+                                        <li>"Unlike some competitors, we maintain 24/7 customer support with real people..."</li>
+                                        <li>"We're not just an energy supplier - we're your energy partner."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Reliability & Safety</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"Our commitment to you includes guaranteed supply reliability - no service interruptions..."</li>
+                                        <li>"We maintain emergency response capabilities that many newer companies don't offer..."</li>
+                                        <li>"Your safety is our priority - we invest heavily in pipeline safety and monitoring..."</li>
+                                        <li>"Unlike some competitors, we've never had a supply shortage or service disruption..."</li>
+                                        <li>"We're regulated by the Georgia Public Service Commission for your protection..."</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                                <strong>Community Investment</strong>
+                                <div class="flyout-panel">
+                                    <ul>
+                                        <li>"We're invested in Georgia communities through local jobs and economic development..."</li>
+                                        <li>"Our energy efficiency programs have helped thousands of Georgia families save money..."</li>
+                                        <li>"We support local charities and community organizations throughout the state..."</li>
+                                        <li>"As a Georgia-focused company, we understand local weather patterns and usage needs..."</li>
+                                        <li>"We're here for the long haul - not a fly-by-night operation."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h3>🎪 Advanced Communication Techniques</h3>
+                <div class="expandable">
+                    <div class="expandable-header" onclick="toggleExpandable(this)">
+                        <span><strong>📞 Call Flow Optimization</strong></span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>Opening 30 Seconds</strong>
+                            <div class="flyout-panel">
+                                <h4>Critical First Impression Elements:</h4>
+                                <ol>
+                                    <li><strong>Warm greeting:</strong> "Thank you for calling SCANA Energy, this is [Name]"</li>
+                                    <li><strong>Active listening:</strong> "I understand you have a question about your bill"</li>
+                                    <li><strong>Immediate empathy:</strong> "I'm here to help you understand exactly what's happening"</li>
+                                    <li><strong>Professional confidence:</strong> "I'll get you the answers you need"</li>
+                                </ol>
+                                <p class="highlight">Goal: Establish trust and competence within 30 seconds</p>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>Information Gathering Phase</strong>
+                            <div class="flyout-panel">
+                                <h4>Strategic Questions to Ask:</h4>
+                                <ul>
+                                    <li>"What specifically about your bill concerns you most?"</li>
+                                    <li>"How does this month compare to your typical bill?"</li>
+                                    <li>"Have you noticed any changes in your usage patterns?"</li>
+                                    <li>"What's most important to you - predictable bills or potential savings?"</li>
+                                </ul>
+                                <h4>What to Listen For:</h4>
+                                <ul>
+                                    <li>Emotional state (frustrated, confused, angry)</li>
+                                    <li>Financial situation (tight budget, comfortable, business)</li>
+                                    <li>Knowledge level (sophisticated, basic, first-time customer)</li>
+                                    <li>Primary concern (cost, predictability, service quality)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>Resolution & Follow-up</strong>
+                            <div class="flyout-panel">
+                                <h4>Closing Strong:</h4>
+                                <ol>
+                                    <li><strong>Summarize solutions:</strong> "So we've set you up with..."</li>
+                                    <li><strong>Confirm understanding:</strong> "Does this address your main concerns?"</li>
+                                    <li><strong>Set expectations:</strong> "You'll see this change on your next bill..."</li>
+                                    <li><strong>Provide next steps:</strong> "I'm also sending you information about..."</li>
+                                    <li><strong>Open door policy:</strong> "Please call anytime if you have questions"</li>
+                                </ol>
+                                <p class="highlight">Goal: Customer feels heard, informed, and satisfied with the resolution</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 6: Enhanced Energy Tips -->
+        <div class="panel" id="panel6">
+            <h2>Comprehensive Bill Reduction & Efficiency Guide</h2>
+            <div class="tips-grid">
+                <div class="tips-section">
+                    <h3>🏠 HOME EFFICIENCY UPGRADES</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Immediate Impact Actions</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="tip-item" onclick="showModal('thermostatTips')">
+                                <div class="tip-action">🌡️ Optimize thermostat settings</div>
+                                <div class="tip-savings">Save 6-12% heating costs</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('sealingTips')">
+                                <div class="tip-action">🪟 Seal air leaks (doors, windows)</div>
+                                <div class="tip-savings">Save 10-20% on bills</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('maintenanceTips')">
+                                <div class="tip-action">🔧 HVAC system maintenance</div>
+                                <div class="tip-savings">Save 5-15% efficiency gain</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('waterHeatingTips')">
+                                <div class="tip-action">🚿 Water heating optimization</div>
+                                <div class="tip-savings">Save $25-75/month</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('applianceTips')">
+                                <div class="tip-action">🏠 High-efficiency appliances</div>
+                                <div class="tip-savings">Save 20-30% appliance costs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Advanced Efficiency Measures</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="tip-item">
+                                <div class="tip-action">🏠 Insulation upgrades (attic, walls)</div>
+                                <div class="tip-savings">Save 15-25% annually</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">🪟 Energy-efficient windows</div>
+                                <div class="tip-savings">Save 7-15% heating/cooling</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">🌡️ Smart thermostat installation</div>
+                                <div class="tip-savings">Save 10-23% annually</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">🔥 High-efficiency furnace upgrade</div>
+                                <div class="tip-savings">Save 20-40% heating costs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h3>📋 BILLING & PAYMENT OPTIONS</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Budget Management Tools</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="tip-item" onclick="showModal('budgetBilling')">
+                                <div class="tip-action">📊 Budget Billing Plan</div>
+                                <div class="tip-savings">Predictable monthly costs</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('paymentPlans')">
+                                <div class="tip-action">📅 Extended Payment Plans</div>
+                                <div class="tip-savings">Manage past due balances</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('autoPayDiscount')">
+                                <div class="tip-action">📱 Auto Pay Enrollment</div>
+                                <div class="tip-savings">Save $5/month discount</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('paperlessDiscount')">
+                                <div class="tip-action">📧 Paperless Billing</div>
+                                <div class="tip-savings">Environmental & cost benefits</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Rate Plan Optimization</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="tip-item">
+                                <div class="tip-action">🔒 Fixed Rate Plan (budget protection)</div>
+                                <div class="tip-savings">Eliminate price volatility</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">📈 Variable Rate Plan (market opportunity)</div>
+                                <div class="tip-savings">Potential savings during low prices</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">🏢 Commercial Rate Analysis</div>
+                                <div class="tip-savings">Optimized business pricing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h3>🎯 USAGE MONITORING & CONTROL</h3>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Smart Monitoring Tools</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="tip-item" onclick="showModal('dailyMonitoring')">
+                                <div class="tip-action">📈 Daily usage tracking</div>
+                                <div class="tip-savings">Identify high-usage patterns</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('seasonalComparison')">
+                                <div class="tip-action">🗓️ Year-over-year comparison</div>
+                                <div class="tip-savings">Track efficiency improvements</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('peakUsageTiming')">
+                                <div class="tip-action">⏰ Peak usage identification</div>
+                                <div class="tip-savings">Shift high-usage activities</div>
+                            </div>
+                            <div class="tip-item" onclick="showModal('weatherCorrelation')">
+                                <div class="tip-action">🌡️ Weather usage correlation</div>
+                                <div class="tip-savings">Predict and manage costs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>Behavioral Efficiency</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="tip-item">
+                                <div class="tip-action">🌙 Nighttime setback programming</div>
+                                <div class="tip-savings">Save 5-10% automatically</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">🚪 Zone heating strategies</div>
+                                <div class="tip-savings">Heat only occupied areas</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">🧥 Dress for season indoors</div>
+                                <div class="tip-savings">Allow wider temperature range</div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-action">☀️ Utilize natural heating/cooling</div>
+                                <div class="tip-savings">Leverage sun and shade</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h3>🧮 Savings Calculator Guide</h3>
+                <div class="expandable">
+                    <div class="expandable-header" onclick="toggleExpandable(this)">
+                        <span><strong>💰 Customer Savings Estimation Tool</strong></span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="flyout-trigger" onclick="toggleFlyout(this)">
+                            <strong>🏠 Quick Savings Calculator</strong>
+                            <div class="flyout-panel">
+                                <h4>Help Customers Estimate Savings:</h4>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr style="background: #f8f9fa;">
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Action</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Average Savings</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Monthly $ (100 therm bill)</th>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">Thermostat 2°F lower</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">6-8%</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">$7-10</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">Air sealing</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">10-15%</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">$12-18</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">HVAC maintenance</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">5-10%</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">$6-12</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">Combined actions</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">20-30%</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">$24-36</td>
+                                    </tr>
+                                </table>
+                                <p class="highlight">Use this to show customers realistic savings potential</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Sidebar -->
+    <div class="quick-access">
+        <h4>QUICK ACCESS</h4>
+        <a href="#" class="quick-link" onclick="showPanel(1)">Price Components</a>
+        <a href="#" class="quick-link" onclick="showPanel(2)">Rate Plans</a>
+        <a href="#" class="quick-link" onclick="showPanel(3)">Customer Flow</a>
+        <a href="#" class="quick-link" onclick="showPanel(4)">Market Factors</a>
+        <a href="#" class="quick-link" onclick="showPanel(5)">Scripts</a>
+        <a href="#" class="quick-link" onclick="showPanel(6)">Energy Tips</a>
+        <a href="#" class="quick-link" onclick="window.print()">Print Guide</a>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print Guide</button>
+
+    <!-- Modal Container -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        function showPanel(panelNum) {
+            // Hide all panels
+            const panels = document.querySelectorAll('.panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected panel
+            document.getElementById('panel' + panelNum).classList.add('active');
+            
+            // Add active class to selected tab
+            tabs[panelNum - 1].classList.add('active');
+        }
+
+        function toggleDetails(element) {
+            const details = element.querySelector('.price-details');
+            details.style.display = details.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleExpandable(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.expand-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotated');
+        }
+
+        function toggleFlyout(trigger) {
+            const flyout = trigger.querySelector('.flyout-panel');
+            flyout.classList.toggle('active');
+        }
+
+        function showModal(type) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            
+            const modalContent = {
+                'rateIncrease': `
+                    <h2>🌍 Rate Increase Response Guide</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>🎯 Initial Response Framework</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Step 1: Acknowledge & Empathize</h4>
+                            <p class="highlight">"I completely understand your concern about the rate increase. Nobody likes to see their energy costs go up, and you're right to question what's driving these changes."</p>
+                            
+                            <h4>Step 2: Explain Market Dynamics</h4>
+                            <ul>
+                                <li>Use the gasoline analogy for commodity pricing</li>
+                                <li>Reference current market factors affecting prices</li>
+                                <li>Emphasize that we don't control wholesale gas prices</li>
+                                <li>Compare to other utilities experiencing similar increases</li>
+                            </ul>
+                            
+                            <h4>Step 3: Offer Solutions</h4>
+                            <ul>
+                                <li>Fixed rate plan to lock in current pricing</li>
+                                <li>Budget billing to spread costs evenly</li>
+                                <li>Energy efficiency programs to reduce usage</li>
+                                <li>Payment assistance if budget is a concern</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                'highUsage': `
+                    <h2>📊 High Usage Analysis & Solutions</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>🔍 Usage Investigation Process</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Diagnostic Questions:</h4>
+                            <ul>
+                                <li>"Have you had any house guests or family staying longer than usual?"</li>
+                                <li>"Any new appliances or changes to your heating system?"</li>
+                                <li>"How does this winter compare to last winter in terms of temperatures?"</li>
+                                <li>"Are you spending more time at home than usual?"</li>
+                            </ul>
+                            
+                            <h4>Conservation Recommendations:</h4>
+                            <ul>
+                                <li><strong>Immediate actions:</strong> Thermostat settings, air sealing</li>
+                                <li><strong>Medium-term:</strong> HVAC maintenance, insulation</li>
+                                <li><strong>Long-term:</strong> Appliance upgrades, efficiency programs</li>
+                            </ul>
+                            
+                            <h4>Follow-up Services:</h4>
+                            <ul>
+                                <li>Schedule free home energy audit</li>
+                                <li>Provide efficiency rebate information</li>
+                                <li>Set up usage monitoring alerts</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                'pricingConfusion': `
+                    <h2>📚 Pricing Education Framework</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>🎓 Step-by-Step Education</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Level 1: Basic Concept</h4>
+                            <p class="highlight">"Natural gas is a commodity, like oil or wheat, with prices that change based on supply and demand."</p>
+                            
+                            <h4>Level 2: Rate Components</h4>
+                            <p>Walk through the 6 components using the price breakdown panel</p>
+                            
+                            <h4>Level 3: Market Factors</h4>
+                            <ul>
+                                <li>Weather impacts on demand</li>
+                                <li>Global events affecting supply</li>
+                                <li>Seasonal patterns</li>
+                                <li>Regional factors</li>
+                            </ul>
+                            
+                            <h4>Level 4: Customer Options</h4>
+                            <ul>
+                                <li>Rate plan choices and implications</li>
+                                <li>Bill management tools</li>
+                                <li>Efficiency opportunities</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                'compareOthers': `
+                    <h2>💎 Competitive Differentiation Guide</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>🏆 Value Proposition Framework</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Service Quality Differentiators:</h4>
+                            <ul>
+                                <li><strong>24/7 Customer Service:</strong> Real people, not just chatbots</li>
+                                <li><strong>20+ Year Track Record:</strong> Proven reliability in Georgia</li>
+                                <li><strong>No Service Interruptions:</strong> 100% supply reliability</li>
+                                <li><strong>Local Expertise:</strong> Understanding of Georgia weather patterns</li>
+                            </ul>
+                            
+                            <h4>Pricing Transparency:</h4>
+                            <ul>
+                                <li>No hidden fees or surprise charges</li>
+                                <li>Clear rate structures and terms</li>
+                                <li>Regulated by Georgia PSC for consumer protection</li>
+                                <li>Competitive rates with added value services</li>
+                            </ul>
+                            
+                            <h4>Added Value Services:</h4>
+                            <ul>
+                                <li>Energy efficiency programs</li>
+                                <li>Budget billing options</li>
+                                <li>Payment assistance programs</li>
+                                <li>Community investment and support</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                'budgetConcerns': `
+                    <h2>🆘 Financial Assistance Options</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>💪 Comprehensive Support Programs</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Immediate Relief Options:</h4>
+                            <ul>
+                                <li><strong>Payment Plans:</strong> Extended payment arrangements</li>
+                                <li><strong>Budget Billing:</strong> Spread annual costs over 12 months</li>
+                                <li><strong>Auto-Pay Discount:</strong> $5/month savings</li>
+                                <li><strong>Paperless Billing:</strong> Eliminate mailing costs</li>
+                            </ul>
+                            
+                            <h4>Government Assistance Programs:</h4>
+                            <ul>
+                                <li><strong>LIHEAP:</strong> Low Income Home Energy Assistance Program</li>
+                                <li><strong>Weatherization Assistance:</strong> Free home improvements</li>
+                                <li><strong>Emergency Assistance:</strong> Crisis intervention programs</li>
+                                <li><strong>Senior Discounts:</strong> Special rates for qualifying seniors</li>
+                            </ul>
+                            
+                            <h4>Long-term Solutions:</h4>
+                            <ul>
+                                <li>Energy efficiency rebates and programs</li>
+                                <li>Home energy audit and improvements</li>
+                                <li>Appliance replacement assistance</li>
+                                <li>Financial counseling referrals</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                'serviceIssues': `
+                    <h2>🔧 Service Quality Assurance</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>⭐ Service Excellence Commitment</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Our Service Standards:</h4>
+                            <ul>
+                                <li><strong>Response Time:</strong> Customer service calls answered within 3 rings</li>
+                                <li><strong>Issue Resolution:</strong> 95% of issues resolved on first call</li>
+                                <li><strong>Emergency Response:</strong> 24/7 availability for urgent matters</li>
+                                <li><strong>Accuracy:</strong> 99.5% billing accuracy rate</li>
+                            </ul>
+                            
+                            <h4>Continuous Improvement:</h4>
+                            <ul>
+                                <li>Regular customer satisfaction surveys</li>
+                                <li>Agent training and development programs</li>
+                                <li>Technology investments for better service</li>
+                                <li>Process improvements based on feedback</li>
+                            </ul>
+                            
+                            <h4>Escalation Process:</h4>
+                            <ul>
+                                <li>Supervisor review for unresolved issues</li>
+                                <li>Executive escalation for complex matters</li>
+                                <li>Georgia PSC complaint process guidance</li>
+                                <li>Follow-up to ensure satisfaction</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                // Weather Factors Modal
+                'weatherFactors': `
+                    <h2>🌡️ Weather Impact on Natural Gas Pricing</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>❄️ Winter Weather Effects</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Cold Weather Impacts:</h4>
+                            <ul>
+                                <li><strong>Heating Demand Surge:</strong> Residential and commercial heating increases</li>
+                                <li><strong>Supply Constraints:</strong> Pipeline freeze-offs and production issues</li>
+                                <li><strong>Storage Drawdown:</strong> Rapid depletion of underground storage</li>
+                                <li><strong>Regional Variations:</strong> Northeast and Midwest drive national prices</li>
+                            </ul>
+                            
+                            <h4>Customer Communication:</h4>
+                            <p class="highlight">"When it's cold across the country, everyone needs more natural gas for heating. It's like everyone trying to buy hot chocolate during a snowstorm - demand goes up, so prices increase."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>☀️ Summer Weather Effects</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <h4>Hot Weather Impacts:</h4>
+                            <ul>
+                                <li><strong>Power Plant Demand:</strong> Natural gas plants generate electricity for cooling</li>
+                                <li><strong>Competing Uses:</strong> Electricity generation vs. heating demand</li>
+                                <li><strong>Storage Injection:</strong> Summer is typically storage refill season</li>
+                                <li><strong>Maintenance Season:</strong> Pipeline and facility maintenance affects supply</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                // Additional detailed modals for each market factor...
+                'globalEvents': `
+                    <h2>🌍 Global Events Impact Analysis</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>🚢 LNG Export Dynamics</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>How Global Demand Affects US Prices:</h4>
+                            <ul>
+                                <li><strong>European Demand:</strong> EU seeking alternatives to Russian gas</li>
+                                <li><strong>Asian Markets:</strong> Japan, South Korea, China LNG demand</li>
+                                <li><strong>Export Terminal Capacity:</strong> Limited by infrastructure</li>
+                                <li><strong>Price Arbitrage:</strong> Gas flows to highest-paying markets</li>
+                            </ul>
+                            
+                            <h4>Customer Explanation:</h4>
+                            <p class="highlight">"Think of natural gas like a global commodity. When Europe needs more gas due to conflicts, they're willing to pay higher prices for our gas, which affects prices here at home."</p>
+                        </div>
+                    </div>
+                `,
+                // Energy efficiency tip modals
+                'thermostatTips': `
+                    <h2>🌡️ Thermostat Optimization Guide</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>📊 Optimal Temperature Settings</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Recommended Settings:</h4>
+                            <ul>
+                                <li><strong>Winter Day:</strong> 68-70°F when home</li>
+                                <li><strong>Winter Night:</strong> 60-65°F while sleeping</li>
+                                <li><strong>Away from Home:</strong> 55-60°F (8+ hours)</li>
+                                <li><strong>Vacation:</strong> 50-55°F for extended absence</li>
+                            </ul>
+                            
+                            <h4>Smart Thermostat Benefits:</h4>
+                            <ul>
+                                <li>Programmable schedules</li>
+                                <li>Remote control capability</li>
+                                <li>Learning algorithms</li>
+                                <li>Energy usage reports</li>
+                            </ul>
+                            
+                            <h4>Savings Calculation:</h4>
+                            <p class="highlight">Each degree you lower your thermostat can save 3-5% on heating costs. For a $150/month winter bill, lowering by 3°F could save $15-22 monthly.</p>
+                        </div>
+                    </div>
+                `,
+                'budgetBilling': `
+                    <h2>📊 Budget Billing Program Details</h2>
+                    <div class="expandable">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span><strong>💰 How Budget Billing Works</strong></span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content active">
+                            <h4>Program Overview:</h4>
+                            <ul>
+                                <li><strong>Equal Monthly Payments:</strong> Same amount each month based on projected annual usage</li>
+                                <li><strong>Annual True-Up:</strong> Adjustment after 12 months to account for actual usage</li>
+                                <li><strong>No Interest Charges:</strong> Free service to help manage cash flow</li>
+                                <li><strong>Flexible Adjustments:</strong> Can modify if usage patterns change significantly</li>
+                            </ul>
+                            
+                            <h4>Ideal Candidates:</h4>
+                            <ul>
+                                <li>Customers with high seasonal variation in bills</li>
+                                <li>Fixed-income households</li>
+                                <li>Customers who prefer predictable monthly expenses</li>
+                                <li>Business customers with tight cash flow management</li>
+                            </ul>
+                            
+                            <h4>Example Scenario:</h4>
+                            <p class="highlight">Instead of bills ranging from $50 (summer) to $200 (winter), pay consistent $110/month with annual adjustment.</p>
+                        </div>
+                    </div>
+                `
+            };
+
+            modalBody.innerHTML = modalContent[type] || '<p>Content not available</p>';
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Enhanced keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key >= '1' && e.key <= '6') {
+                e.preventDefault();
+                showPanel(parseInt(e.key));
+            }
+            if (e.key === 'Escape') {
+                closeModal();
+                // Close all flyouts
+                document.querySelectorAll('.flyout-panel.active').forEach(panel => {
+                    panel.classList.remove('active');
+                });
+            }
+        });
+
+        // Touch swipe navigation
+        let startX = 0;
+        let endX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            endX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const activeTab = document.querySelector('.nav-tab.active');
+            const activeIndex = Array.from(document.querySelectorAll('.nav-tab')).indexOf(activeTab);
+            
+            if (startX - endX > 50) { // Swipe left
+                if (activeIndex < 5) showPanel(activeIndex + 2);
+            } else if (endX - startX > 50) { // Swipe right
+                if (activeIndex > 0) showPanel(activeIndex);
+            }
+        }
+
+        // Auto-close flyouts when clicking elsewhere
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.flyout-trigger')) {
+                document.querySelectorAll('.flyout-panel.active').forEach(panel => {
+                    panel.classList.remove('active');
+                });
+            }
+        });
+
+        // Initialize with welcome pulse effect
+        setTimeout(() => {
+            document.querySelector('.nav-tab.active').classList.add('pulse');
+            setTimeout(() => {
+                document.querySelector('.nav-tab.active').classList.remove('pulse');
+            }, 3000);
+        }, 1000);
+    </script>
+</body>
+</html>
